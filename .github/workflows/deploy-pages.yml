@@ -1,4 +1,4 @@
-name: Deploy PitPat Edition 4.0 to GitHub Pages
+name: Deploy PitPat Edition 5.0 to GitHub Pages
 
 on:
   workflow_dispatch:
@@ -21,21 +21,26 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Download Edition 4.0 release bundle
+      - name: Assemble Edition 5.0 bundle (v4.0 media + v5.0 app)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p _site
           gh release download v4.0 -R ${{ github.repository }} -p 'pitpat-ed40-dist.zip' -D /tmp
           unzip -q /tmp/pitpat-ed40-dist.zip -d _site
+          rm -rf _site/assets _site/index.html
+          gh release download v5.0 -R ${{ github.repository }} -p 'pitpat-ed50-app.zip' -D /tmp
+          unzip -qo /tmp/pitpat-ed50-app.zip -d _site
           touch _site/.nojekyll
-          ls -la _site
+          ls -la _site _site/assets
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: '_site'
+      - name: Wait for artifact index consistency
+        run: sleep 5
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
