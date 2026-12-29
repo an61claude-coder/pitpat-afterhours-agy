@@ -1,4 +1,4 @@
-name: Deploy PitPat Edition 3.0 to GitHub Pages
+name: Deploy PitPat Edition 4.0 to GitHub Pages
 
 on:
   workflow_dispatch:
@@ -21,13 +21,13 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Download Edition 3.0 release bundle
+      - name: Download Edition 4.0 release bundle
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p _site
-          gh release download v3.0 -R ${{ github.repository }} -p 'pitpat-ed30-dist.zip' -D /tmp
-          unzip -q /tmp/pitpat-ed30-dist.zip -d _site
+          gh release download v4.0 -R ${{ github.repository }} -p 'pitpat-ed40-dist.zip' -D /tmp
+          unzip -q /tmp/pitpat-ed40-dist.zip -d _site
           touch _site/.nojekyll
           ls -la _site
       - name: Setup Pages
