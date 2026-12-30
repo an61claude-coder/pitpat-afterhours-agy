@@ -1,4 +1,4 @@
-name: Deploy PitPat Edition X (v11.0) to GitHub Pages
+name: Deploy PitPat Edition XII (v12.0) to GitHub Pages
 
 on:
   workflow_dispatch:
@@ -21,18 +21,16 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Assemble Edition X (v11.0) bundle (v4.0 media + v11.0 app)
+      - name: Assemble Edition XII (v12.0) self-contained full original art bundle
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p _site
-          gh release download v4.0 -R ${{ github.repository }} -p 'pitpat-ed40-dist.zip' -D /tmp
-          unzip -q /tmp/pitpat-ed40-dist.zip -d _site
-          rm -rf _site/assets _site/index.html
-          gh release download v11.0 -R ${{ github.repository }} -p 'pitpat-ed11-app.zip' -D /tmp
-          unzip -qo /tmp/pitpat-ed11-app.zip -d _site
+          gh release download v12.0 -R ${{ github.repository }} -p 'pitpat-ed12-full.zip' -D /tmp
+          unzip -qo /tmp/pitpat-ed12-full.zip -d _site
           touch _site/.nojekyll
           ls -la _site _site/assets
+          echo "MEDIA_FILES=$(find _site/media -type f | wc -l) MP4_COUNT=$(find _site -name '*.mp4' | wc -l)"
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
