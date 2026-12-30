@@ -1,4 +1,4 @@
-name: Deploy PitPat Edition 10.0 to GitHub Pages
+name: Deploy PitPat Edition X (v11.0) to GitHub Pages
 
 on:
   workflow_dispatch:
@@ -21,7 +21,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Assemble Edition 10.0 bundle (v4.0 media + v10.0 app)
+      - name: Assemble Edition X (v11.0) bundle (v4.0 media + v11.0 app)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -29,8 +29,8 @@ jobs:
           gh release download v4.0 -R ${{ github.repository }} -p 'pitpat-ed40-dist.zip' -D /tmp
           unzip -q /tmp/pitpat-ed40-dist.zip -d _site
           rm -rf _site/assets _site/index.html
-          gh release download v10.0 -R ${{ github.repository }} -p 'pitpat-ed10-app.zip' -D /tmp
-          unzip -qo /tmp/pitpat-ed10-app.zip -d _site
+          gh release download v11.0 -R ${{ github.repository }} -p 'pitpat-ed11-app.zip' -D /tmp
+          unzip -qo /tmp/pitpat-ed11-app.zip -d _site
           touch _site/.nojekyll
           ls -la _site _site/assets
       - name: Setup Pages
